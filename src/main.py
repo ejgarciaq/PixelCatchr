@@ -1,6 +1,7 @@
 import sys
+import signal
 import traceback
-from PyQt6.QtCore import Qt, pyqtSignal, QObject, QSettings
+from PyQt6.QtCore import Qt, pyqtSignal, QObject, QSettings, QTimer
 from PyQt6.QtWidgets import QApplication, QMessageBox, QSystemTrayIcon
 
 # Set HighDPI policy BEFORE creating QApplication or importing other Qt modules if possible
@@ -46,6 +47,11 @@ class PixelCatchrApp(QObject):
         
         self.app = QApplication.instance() or QApplication(sys.argv)
         self.app.setQuitOnLastWindowClosed(False)
+
+        self._sigint_timer = QTimer(self)
+        self._sigint_timer.timeout.connect(lambda: None)
+        self._sigint_timer.start(250)
+        signal.signal(signal.SIGINT, lambda *_: self.app.quit())
         
         from src.utils import resource_path
         from PyQt6.QtGui import QIcon
@@ -68,6 +74,7 @@ class PixelCatchrApp(QObject):
         self.hotkey_listener.on_full_capture = self.trigger_full_signal_from_thread
         self.hotkey_listener.on_datetime_toggle = self.trigger_datetime_signal_from_thread
         self.hotkey_listener.start()
+        self.app.aboutToQuit.connect(self.shutdown)
 
     def trigger_signal_from_thread(self):
         self.request_capture_signal.emit()
@@ -88,6 +95,11 @@ class PixelCatchrApp(QObject):
         self.hotkey_listener.on_full_capture = self.trigger_full_signal_from_thread
         self.hotkey_listener.on_datetime_toggle = self.trigger_datetime_signal_from_thread
         self.hotkey_listener.start()
+
+    def shutdown(self):
+        if self.hotkey_listener:
+            self.hotkey_listener.stop()
+            self.hotkey_listener = None
 
     def start_capture(self):
         if self.overlay and self.overlay.isVisible():

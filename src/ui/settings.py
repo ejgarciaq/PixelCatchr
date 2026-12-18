@@ -7,6 +7,7 @@ from PyQt6.QtCore import Qt, QSettings, pyqtSignal, QStandardPaths
 from PyQt6.QtGui import QIcon
 from src.utils import resource_path
 from src.core.i18n import i18n
+from src.platform_linux import update_linux_autostart
 import sys
 import os
 import platform
@@ -272,6 +273,10 @@ class SettingsWindow(QWidget):
         self.tab_format.setLayout(layout)
 
     def _update_system_startup(self, enable: bool):
+        if platform.system() == "Linux":
+            update_linux_autostart(enable)
+            return
+
         if platform.system() != "Windows":
             return
 

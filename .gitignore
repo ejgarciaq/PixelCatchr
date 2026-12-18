@@ -63,3 +63,4 @@ build/
 # Ignore portable executable if generated
 !*.exe
 *.iss
+.agents/

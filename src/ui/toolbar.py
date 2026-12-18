@@ -17,8 +17,10 @@ class OverlayToolbar(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.Tool)
+        # Keep the toolbar inside the overlay so X11 cannot place it behind
+        # the fullscreen capture window.
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+        self.setAttribute(Qt.WidgetAttribute.WA_AlwaysStackOnTop)
         
         self._dragging = False
         self._drag_start_pos = None

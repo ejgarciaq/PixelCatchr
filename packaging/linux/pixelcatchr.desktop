@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PixelCatchr
+Comment=Screen capture and annotation tool
+Exec=pixelcatchr
+Icon=pixelcatchr
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=screenshot;capture;screen;annotation;
+StartupNotify=true

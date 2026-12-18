@@ -798,10 +798,7 @@ class SnippingOverlay(QWidget):
         if tb_y + tb_h > screen_br_local.y():
             tb_y = screen_br_local.y() - tb_h
 
-        # CRITICAL: Use mapToGlobal because the toolbar is a top-level Window (due to flags)
-        # thus move() expects global screen coordinates.
-        global_target = self.mapToGlobal(QPoint(int(tb_x), int(tb_y)))
-        self.toolbar.move(global_target)
+        self.toolbar.move(QPoint(int(tb_x), int(tb_y)))
         self.toolbar.show()
         self.toolbar.raise_()
 
